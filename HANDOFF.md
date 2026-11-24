@@ -7,8 +7,8 @@ Open items: finish foobar2000 (see below). Kali VM test of the Linux port: waiti
 
 ## What it is
 A retro CRT / phosphor-terminal desktop suite (green by default, amber variant), now for three platforms.
-- **Windows (Rainmeter skins):** `D:\DOCUMENTS\Rainmeter\Skins\RetroTerm\`
-- **Cross-platform project:** `D:\DOCUMENTS\RetroTerm\` (see its README.md): shared sources, build tools, macOS (Übersicht) and Linux (Conky) ports.
+- **Windows (Rainmeter skins):** `D:\git\RetroTerm-skins\` (git repo), linked into Rainmeter by a junction at `D:\DOCUMENTS\Rainmeter\Skins\RetroTerm\`. Keep using the junction path in Rainmeter, folder icons (desktop.ini) and Windows Terminal.
+- **Cross-platform project:** `D:\git\RetroTerm\` (see its README.md): shared sources, build tools, macOS (Übersicht) and Linux (Conky) ports.
 - Rainmeter install: `C:\Program Files\Rainmeter\`. Settings/log: `%APPDATA%\Rainmeter\Rainmeter.ini` / `Rainmeter.log` (UTF-16).
 - Layout on the user's ultrawide (3440x1440): News at 2443,133 (W=480); Weather at 2943,133; System monitor at 2943,480 (BELOW weather, so it can grow downward as drives are added).
 
@@ -23,8 +23,8 @@ A retro CRT / phosphor-terminal desktop suite (green by default, amber variant),
 Font: Consolas 11 (temperature 30, news meta 9). Previous system-monitor version: `D:\DOCUMENTS\RetroTerm-icon-backups\RetroTerm.ini.before-dynamic-drives`.
 
 ## Icons (all platforms, one source)
-- Pixel art: `D:\DOCUMENTS\RetroTerm\shared\icon-grids.json` (weather + app grids). Colors: `shared\palette.json`.
-- Build: `D:\DOCUMENTS\RetroTerm\tools\build-icons.ps1` (targets windows,macos,linux,data; pass comma-separated). It was verified byte-identical to the old Windows output.
+- Pixel art: `D:\git\RetroTerm\shared\icon-grids.json` (weather + app grids). Colors: `shared\palette.json`.
+- Build: `D:\git\RetroTerm\tools\build-icons.ps1` (targets windows,macos,linux,data; pass comma-separated). It was verified byte-identical to the old Windows output.
   `@Resources/Tools/make-icons.ps1` and `make-app-icons.ps1` are now wrappers that call it (old versions are in `RetroTerm-icon-backups\old-icon-tools`).
 - Applied on Windows: green icons on Documents (D:\DOCUMENTS), Downloads, Pictures (E:\PICTURES), Music (F:\MEDIA\MUSIC), Videos via desktop.ini (backups in `D:\DOCUMENTS\RetroTerm-icon-backups\`). Desktop shortcuts: Terminal, SomaFM, Claude Terminal. Games icon was skipped (user's choice).
 
@@ -39,7 +39,7 @@ Font: Consolas 11 (temperature 30, news meta 9). Previous system-monitor version
 - The user has Hyper-V VMs (kali, parrot-home, parrot-home-vagrant, parrot-htb). Testing the Linux port in one needs the user's permission first; they are security VMs.
 
 ## Tauri app (cross-platform, started 2026-11-15)
-- `D:\DOCUMENTS\RetroTerm\app\` (see its README.md). The user wants one consistent experience on every OS, so this is the direction; the Conky/Übersicht ports stay as lightweight fallbacks.
+- `D:\git\RetroTerm\app\` (see its README.md). The user wants one consistent experience on every OS, so this is the direction; the Conky/Übersicht ports stay as lightweight fallbacks.
 - Toolchain installed on this PC: Rust (rustup, `C:\Users\milo\.cargo\bin`) + VS 2022 Build Tools (C++ only, no IDE; telemetry turned off by policy on 2026-11-16). The user edits in **VSCodium**, never VS Code.
 - Build: `cargo build` in `app\src-tauri`. The UI is embedded at compile time, so rebuild after editing `ui\`. Run: `target\debug\retroterm.exe` (the debug build also opens a console window).
 - Test settings on this PC: `%APPDATA%\RetroTerm\config.json` puts the panels at x=1300/1800 (left of the Rainmeter ones) with the D:-G: labels.
@@ -55,8 +55,8 @@ Font: Consolas 11 (temperature 30, news meta 9). Previous system-monitor version
 ## Media players (2026-11-16)
 - **VLC** (3.0.24; the skin survived the update, `C:\Program Files\VideoLAN\VLC`): skins from `tools\build-vlc-skins.ps1` -> `players\vlc\RetroTerm-<Theme>.vlt` (all images drawn from palette.json; tar.gz). Installed in `%APPDATA%\vlc\skins`; vlcrc set to `intf=skins` + `skins2-last=...RetroTerm-Green.vlt` (backup `RetroTerm-icon-backups\vlcrc.before-retroterm-skin`). Live text uses Source Code Pro (`players\vlc\fonts`, OFL), because VLC mis-spaces variable fonts such as Inconsolata. Test with `vlc -I skins --skins2-last=<vlt> --file-logging --logfile <f> --log-verbose=2`; the skin windows are class `SkinWindowClass`. VLC on macOS has no skin support; Linux needs the skins2 plugin.
 - **musikcube** 3.0.5, portable in `%LOCALAPPDATA%\Programs\musikcube` (GitHub zip). Themes from `tools\build-player-themes.ps1` -> `players\musikcube\retroterm_<theme>.json`, copied into its `themes` folder. Settings `%APPDATA%\musikcube\settings.json`: `ColorTheme` must be the theme's display NAME ("RetroTerm Green"), not the file name. Its built-in server (ports 7905/7906, listening on all interfaces, no password by default) was turned off in `plugin_musikcubeserver(wss,http).json`.
-- **foobar2000** 2.26.3 (winget, `C:\Program Files\foobar2000`). Settings are in `%APPDATA%\foobar2000-v2\config.sqlite` (tables config/configBlobs/...; keys `cfg_var.<GUID>`), readable without installing anything through `winsqlite3.dll` (`D:\DOCUMENTS\RetroTerm\tools\sqlite-query.ps1 <db> <sql> [-Write]`). Default UI colors are in `%APPDATA%\foobar2000-v2\theme.fth`: the file ends with an int32 count, then entries of 16-byte GUID + 4-byte COLORREF (R G B 00). v2 has only 4 colors: Text, Background, Highlight, Selection. foobar writes the file only when it closes. The color picker takes RGB only, not hex. Menu, toolbar and status bar follow Windows dark mode and can't be recolored in Default UI (Columns UI could).
-  - **Where we stopped (2026-11-18):** the user set the colors by hand (font Consolas). Saved: Text 51,255,102; Background 4,14,6; Highlight 216,255,226. **Selection is still 4,14,6**, so selected rows are invisible. It should be **25,120,50**. Two tries didn't save; the likely cause is that Apply/OK wasn't clicked in the Preferences window. In theme.fth, GUID `ebe1a36b-7e0a-469a-8ec5-cf03129040b5` is probably Selection (4th entry), but that isn't confirmed. Copy of the earlier file: `D:\DOCUMENTS\RetroTerm\players\foobar2000\user-set-green.fth`.
+- **foobar2000** 2.26.3 (winget, `C:\Program Files\foobar2000`). Settings are in `%APPDATA%\foobar2000-v2\config.sqlite` (tables config/configBlobs/...; keys `cfg_var.<GUID>`), readable without installing anything through `winsqlite3.dll` (`D:\git\RetroTerm\tools\sqlite-query.ps1 <db> <sql> [-Write]`). Default UI colors are in `%APPDATA%\foobar2000-v2\theme.fth`: the file ends with an int32 count, then entries of 16-byte GUID + 4-byte COLORREF (R G B 00). v2 has only 4 colors: Text, Background, Highlight, Selection. foobar writes the file only when it closes. The color picker takes RGB only, not hex. Menu, toolbar and status bar follow Windows dark mode and can't be recolored in Default UI (Columns UI could).
+  - **Where we stopped (2026-11-18):** the user set the colors by hand (font Consolas). Saved: Text 51,255,102; Background 4,14,6; Highlight 216,255,226. **Selection is still 4,14,6**, so selected rows are invisible. It should be **25,120,50**. Two tries didn't save; the likely cause is that Apply/OK wasn't clicked in the Preferences window. In theme.fth, GUID `ebe1a36b-7e0a-469a-8ec5-cf03129040b5` is probably Selection (4th entry), but that isn't confirmed. Copy of the earlier file: `D:\git\RetroTerm\players\foobar2000\user-set-green.fth`.
   - **Next:** once Selection is saved, confirm the GUID mapping, then make amber/white/cyberpunk `.fth` files (patch the COLORREFs with foobar closed) and maybe add them to `build-player-themes.ps1`.
 
 ## Gotchas
