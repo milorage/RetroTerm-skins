@@ -1,0 +1,23 @@
+; RetroTerm per-machine settings.
+; Copy this file to local.inc (same folder) and uncomment only the lines you want to change.
+; local.inc is not in git, so each PC keeps its own; with no local.inc the defaults are used.
+; It is loaded at the end of [Variables] in RetroTerm.ini, News\News.ini and Weather\Weather.ini
+; (and so in every color variant), overriding the defaults. Refresh the skins after editing.
+
+[Variables]
+; --- Smaller layout for a laptop screen (defaults suit the 3440x1440 desktop) ---
+; Text size in points, all skins (default 11)
+;Size=10
+; System monitor and weather width (default 340)
+;W=300
+; News panel width (480), search box width (348) and ticker characters (52, about (NewsW-40)/7.3 at Size 10)
+;NewsW=436
+;BoxW=304
+;TickChars=53
+; Weather: forecast column width and first column center (77 / 54), big temperature in points (30)
+;ColW=68
+;Col1=48
+;TempSize=27
+
+; --- Drive labels for this PC (system monitor); the defaults are the desktop's D:-G: names ---
+;LabelC=OS
