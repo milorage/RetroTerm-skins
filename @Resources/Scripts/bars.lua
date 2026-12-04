@@ -79,6 +79,13 @@ function Line(label, measureName, width)
   return bar(label, value(measureName), width)
 end
 
+-- whole-number reading of a LibreHardwareMonitor measure, or "--" while its
+-- OK variable says the sensor server isn't answering
+function SensorValue(measureName, okVar)
+  if SKIN:GetVariable(okVar, "0") ~= "1" then return "--" end
+  return string.format("%d", math.floor(value(measureName) + 0.5))
+end
+
 function SlotLine(i, width)
   local s = slots[tonumber(i)]
   return s and bar(s.label, s.pct, width) or ""
